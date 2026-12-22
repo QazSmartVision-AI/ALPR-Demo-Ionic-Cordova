@@ -1,0 +1,123 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.2 effective-5.10 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-module-flags: -target x86_64-apple-ios16.0-simulator -enable-objc-interop -enable-library-evolution -language-mode 5 -O -enable-experimental-feature DebugDescriptionMacro -module-name ALPRSDK -package-name alprsdk_ios
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
+import CoreGraphics
+import Foundation
+import Foundation/*.Bundle*/
+import Foundation/*.ProcessInfo*/
+import Foundation/*.URL*/
+import Swift
+import UIKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+public enum ALPRError : Swift::Error, Foundation::LocalizedError {
+  case engineUnavailable(Swift::String)
+  case license(Swift::String)
+  case invalidImage
+  case invalidThreshold(Swift::String)
+  case invalidRegion(Swift::String)
+  case recognitionFailed(Swift::String)
+  public var errorDescription: Swift::String? {
+    get
+  }
+}
+public struct AlprThresholds : Swift::Sendable, Swift::Equatable {
+  public var score: Swift::Float
+  public var iou: Swift::Float
+  public var minRecognitionScore: Swift::Double
+  public init(score: Swift::Float = 0.5, iou: Swift::Float = 0.5, minRecognitionScore: Swift::Double = 0.1)
+  public static let `default`: ALPRSDK::AlprThresholds
+  public static func == (a: ALPRSDK::AlprThresholds, b: ALPRSDK::AlprThresholds) -> Swift::Bool
+}
+public struct AlprRegion : Swift::Sendable, Swift::Equatable {
+  public var left: Swift::Float
+  public var top: Swift::Float
+  public var right: Swift::Float
+  public var bottom: Swift::Float
+  public init(left: Swift::Float, top: Swift::Float, right: Swift::Float, bottom: Swift::Float)
+  public static func == (a: ALPRSDK::AlprRegion, b: ALPRSDK::AlprRegion) -> Swift::Bool
+}
+final public class ALPR : @unchecked Swift::Sendable {
+  public init(threads: Swift::Int = 4, license: Swift::String, bundleIdentifier: Swift::String? = Bundle.main.bundleIdentifier) throws
+  @objc deinit
+  final public func recognize(_ image: CoreGraphics::CGImage, options: ALPRSDK::AlprOptions = .default, thresholds: ALPRSDK::AlprThresholds = .default, region: ALPRSDK::AlprRegion? = nil) throws -> ALPRSDK::AlprResult
+  final public func recognize(_ photo: UIKit::UIImage, options: ALPRSDK::AlprOptions = .default, thresholds: ALPRSDK::AlprThresholds = .default, region: ALPRSDK::AlprRegion? = nil) throws -> ALPRSDK::AlprResult
+}
+public enum PlateScope : Swift::Sendable {
+  case any
+  case inVehicle
+  public static func == (a: ALPRSDK::PlateScope, b: ALPRSDK::PlateScope) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public struct AlprOptions : Swift::Sendable, Swift::Equatable {
+  public var color: Swift::Bool
+  public var makeModel: Swift::Bool
+  public var bodyStyle: Swift::Bool
+  public var country: Swift::Bool
+  public var plateScope: ALPRSDK::PlateScope
+  public init(color: Swift::Bool = false, makeModel: Swift::Bool = false, bodyStyle: Swift::Bool = false, country: Swift::Bool = false, plateScope: ALPRSDK::PlateScope = .any)
+  public static let `default`: ALPRSDK::AlprOptions
+  public static let all: ALPRSDK::AlprOptions
+  public static func == (a: ALPRSDK::AlprOptions, b: ALPRSDK::AlprOptions) -> Swift::Bool
+}
+public struct Box : Swift::Decodable, Swift::Equatable, Swift::Sendable {
+  public let left: Swift::Int
+  public let top: Swift::Int
+  public let right: Swift::Int
+  public let bottom: Swift::Int
+  public var width: Swift::Int {
+    get
+  }
+  public var height: Swift::Int {
+    get
+  }
+  public init(from decoder: any Swift::Decoder) throws
+  public static func == (a: ALPRSDK::Box, b: ALPRSDK::Box) -> Swift::Bool
+}
+public struct Classification : Swift::Decodable, Swift::Equatable, Swift::Sendable {
+  public let classId: Swift::Int
+  public let label: Swift::String
+  public let score: Swift::Float
+  public let make: Swift::String?
+  public let model: Swift::String?
+  public static func == (a: ALPRSDK::Classification, b: ALPRSDK::Classification) -> Swift::Bool
+  public init(from decoder: any Swift::Decoder) throws
+}
+public struct Vehicle : Swift::Decodable, Swift::Sendable {
+  public let bbox: ALPRSDK::Box
+  public let score: Swift::Float
+  public let modelScores: [Swift::String : Swift::Float]
+  public let color: ALPRSDK::Classification?
+  public let makeModel: ALPRSDK::Classification?
+  public let bodyStyle: ALPRSDK::Classification?
+  public init(from decoder: any Swift::Decoder) throws
+}
+public struct Plate : Swift::Decodable, Swift::Sendable {
+  public let bbox: ALPRSDK::Box
+  public let score: Swift::Float
+  public let modelScores: [Swift::String : Swift::Float]
+  public let text: Swift::String
+  public let recognitionScore: Swift::Double
+  public let meanCharScore: Swift::Float?
+  public let minCharScore: Swift::Float?
+  public let country: Swift::String?
+  public let region: Swift::String?
+  public let origin: ALPRSDK::Classification?
+  public let needsReview: Swift::Bool
+  public init(from decoder: any Swift::Decoder) throws
+}
+public struct AlprResult : Swift::Decodable, Swift::Sendable {
+  public let width: Swift::Int
+  public let height: Swift::Int
+  public let processingMs: Swift::Int
+  public let vehicles: [ALPRSDK::Vehicle]
+  public let plates: [ALPRSDK::Plate]
+  public init(from decoder: any Swift::Decoder) throws
+}
+extension ALPRSDK::PlateScope : Swift::Equatable {}
+extension ALPRSDK::PlateScope : Swift::Hashable {}

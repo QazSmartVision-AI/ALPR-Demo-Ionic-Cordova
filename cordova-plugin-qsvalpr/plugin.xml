@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        id="cordova-plugin-qsvalpr"
+        version="1.0.0">
+
+  <name>QsvAlpr</name>
+  <description>QazSmartVision ALPR SDK: vehicle and license plate recognition for Cordova / Ionic.</description>
+  <license>Proprietary</license>
+  <keywords>alpr,license plate,vehicle,recognition</keywords>
+
+  <js-module src="www/qsvalpr.js" name="qsvalpr">
+    <clobbers target="qsvalpr" />
+  </js-module>
+
+  <!-- ===================================== Android ===================================== -->
+  <platform name="android">
+    <config-file target="res/xml/config.xml" parent="/*">
+      <feature name="Qsvalpr">
+        <param name="android-package" value="ai.qazsmartvision.qsvalpr.QsvalprPlugin" />
+      </feature>
+    </config-file>
+
+    <config-file target="AndroidManifest.xml" parent="/*">
+      <uses-permission android:name="android.permission.CAMERA" />
+      <uses-feature android:name="android.hardware.camera" android:required="false" />
+    </config-file>
+
+    <!-- The ALPR SDK (self-contained AAR) and the plugin's runtime deps. -->
+    <resource-file src="src/android/qsvalpr.aar" target="libs/qsvalpr.aar" />
+    <framework src="src/android/qsvalpr.gradle" custom="true" type="gradleReference" />
+
+    <source-file src="src/android/ai/qazsmartvision/qsvalpr/QsvalprPlugin.kt"
+                 target-dir="app/src/main/java/ai/qazsmartvision/qsvalpr" />
+    <source-file src="src/android/ai/qazsmartvision/qsvalpr/QsvalprCamera.kt"
+                 target-dir="app/src/main/java/ai/qazsmartvision/qsvalpr" />
+    <source-file src="src/android/ai/qazsmartvision/qsvalpr/QsvalprResult.kt"
+                 target-dir="app/src/main/java/ai/qazsmartvision/qsvalpr" />
+  </platform>
+  <!-- ====================================== iOS ======================================== -->
+  <platform name="ios">
+    <config-file target="config.xml" parent="/*">
+      <feature name="Qsvalpr">
+        <param name="ios-package" value="QsvalprPlugin" />
+      </feature>
+    </config-file>
+
+    <config-file target="*-Info.plist" parent="NSCameraUsageDescription">
+      <string>This app uses the camera to read vehicle and license plates in the live view.</string>
+    </config-file>
+
+    <config-file target="*-Info.plist" parent="NSPhotoLibraryUsageDescription">
+      <string>This app reads vehicle and license plates from the photos you choose.</string>
+    </config-file>
+
+    <config-file target="*-Info.plist" parent="UISupportedInterfaceOrientations">
+      <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+      </array>
+    </config-file>
+
+    <source-file src="src/ios/QsvalprPlugin.swift" />
+    <source-file src="src/ios/QsvalprCamera.swift" />
+    <source-file src="src/ios/QsvalprResult.swift" />
+    <source-file src="src/ios/QsvalprOrientation.swift" />
+    <framework src="src/ios/Frameworks/ALPRSDK.xcframework" custom="true" embed="true" />
+  </platform>
+
+</plugin>

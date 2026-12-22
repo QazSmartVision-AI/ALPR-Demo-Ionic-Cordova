@@ -1,0 +1,19 @@
+{
+  "name": "cordova-plugin-qsvalpr",
+  "version": "1.0.0",
+  "description": "QazSmartVision ALPR SDK: vehicle and license plate recognition for Cordova and Ionic, on the device.",
+  "cordova": {
+    "id": "cordova-plugin-qsvalpr",
+    "platforms": [
+      "android"
+    ]
+  },
+  "keywords": [
+    "ecosystem:cordova",
+    "cordova-android",
+    "alpr",
+    "license plate"
+  ],
+  "author": "QazSmartVision.AI <info@qazsmartvision.com>",
+  "license": "Proprietary"
+}

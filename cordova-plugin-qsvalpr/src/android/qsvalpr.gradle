@@ -1,0 +1,23 @@
+// Gradle snippet applied to the Cordova Android app module. It makes the bundled ALPR SDK AAR (copied next to this
+// plugin's sources) resolvable, and adds the plugin's runtime dependencies.
+repositories {
+    flatDir {
+        dirs "${project.projectDir}/src/main/libs"
+    }
+}
+
+android {
+    defaultConfig {
+        ndk {
+            abiFilters "arm64-v8a", "armeabi-v7a", "x86_64", "x86"
+        }
+    }
+}
+
+dependencies {
+    implementation(name: 'qsvalpr', ext: 'aar')
+    implementation "androidx.camera:camera-core:1.4.2"
+    implementation "androidx.camera:camera-camera2:1.4.2"
+    implementation "androidx.camera:camera-lifecycle:1.4.2"
+    implementation "androidx.camera:camera-view:1.4.2"
+}

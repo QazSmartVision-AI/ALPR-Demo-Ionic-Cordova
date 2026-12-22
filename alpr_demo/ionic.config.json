@@ -1,0 +1,7 @@
+{
+  "name": "face_demo",
+  "integrations": {
+    "cordova": {}
+  },
+  "type": "angular"
+}
