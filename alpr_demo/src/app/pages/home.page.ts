@@ -15,7 +15,7 @@ import { IONIC } from '../ui/ionic';
         <div class="top">
           <div class="brand-row">
             <img src="assets/logo.png" class="logo" alt="QazSmartVision" />
-            <span class="brand-name">QazSmartVision.ai</span>
+            <span class="brand-name">QazSmartVision.AI</span>
           </div>
           <button class="settings" aria-label="Settings" (click)="go('/settings')">
             <ion-icon name="settings-outline"></ion-icon>
